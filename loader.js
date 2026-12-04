@@ -368,8 +368,13 @@
 
   // Chạy trong page context bằng thẻ <script> (tương đương @grant none, script lộ ra console).
   function runScript(code, name) {
+    const full = code + '\n//# sourceURL=' + encodeURIComponent('hnb/' + name);
+    // Trong APK: chạy qua cầu native (evaluateJavascript) để CSP của trang không chặn.
+    if (window.VC && typeof window.VC.runJs === 'function') {
+      try { window.VC.runJs(full); return; } catch (e) { }
+    }
     const s = document.createElement('script');
-    s.textContent = code + '\n//# sourceURL=' + encodeURIComponent('hnb/' + name);
+    s.textContent = full;
     s.setAttribute('data-hnb', name);
     (document.head || document.documentElement).appendChild(s);
     s.remove();
