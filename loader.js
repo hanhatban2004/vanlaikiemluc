@@ -4,8 +4,8 @@
 // @version      1.8.1-enc
 // @description  Tự động tải & chạy các file .js trong thư mục hnb của GitHub (hỗ trợ file mã hoá HNB-ENC1). Tự chống cài trùng (1 badge duy nhất). Luôn cập nhật danh sách mới (file thêm/xoá trên repo có hiệu lực ngay lần tải trang sau). Bảng "Script" kéo được, bật/tắt từng script. Xoá file trên repo = script ngừng chạy; thêm file = tự chạy khi tải lại trang. [1.8.0] Không bao giờ trắng bảng: GitHub API lỗi (403 hết 60 lượt/giờ, 404 repo private, mất mạng) thì tự lấy danh sách từ jsDelivr, rồi danh sách đã lưu trong máy, rồi FALLBACK_FILES — và hiện rõ lý do ngay trong bảng.
 // @author       Lemon Code
-// @match        https://volam2d.com/*
-// @match        https://*.volam2d.com/*
+// @match        https://vanlai.dinkdinh.com/*
+// @match        https://*.dinkdinh.com/*
 // @match        http://localhost:*/*
 // @match        http://127.0.0.1:*/*
 // @run-at       document-start
@@ -47,9 +47,9 @@
    *     Lúc đó cần token (không an toàn khi nhúng vào app) hoặc để repo public + mã hoá file.
    * ============================================== */
   const OWNER = 'hanhatban2004';
-  const REPO = 'volam2dscrip';
+  const REPO = 'vanlaikiemluc';
   const BRANCH = 'main';
-  const DIR = 'hnb';
+  const DIR = 'HNB';
 
   // Loader nằm trong chính hnb/ (boot tải về) -> phải bỏ khỏi danh sách,
   // nếu không nó tự chạy lại và badge hiện "3/3" thay vì "2/2".
@@ -74,7 +74,7 @@
   let lastSource = '';   // 'github' | 'jsdelivr' | 'cache' | 'fallback'
   let lastReason = '';   // lý do khi không lấy được từ GitHub -> hiện thẳng trong bảng
 
-  const isGame = /(^|\.)volam2d\.com$/i.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
+  const isGame = /(^|\.)dinkdinh\.com$/i.test(location.hostname) || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
   if (!isGame) return;
 
   function log() { try { console.log.apply(console, [LOG].concat([].slice.call(arguments))); } catch (e) { } }
